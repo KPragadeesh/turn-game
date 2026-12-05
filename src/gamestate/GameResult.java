@@ -1,7 +1,9 @@
+package gamestate;
+
 /**
  * @author @pragadeesh.k
  */
-class GameResult {
+public class GameResult {
     boolean isOver;
     String winner;
 

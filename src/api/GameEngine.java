@@ -1,3 +1,11 @@
+package api;
+
+import boards.TicTacToeBoard;
+import gamestate.Board;
+import gamestate.GameResult;
+import gamestate.Move;
+import gamestate.Player;
+
 /**
  * @author @pragadeesh.k
  */
@@ -7,12 +15,21 @@ public class GameEngine {
 
     }
 
-    public Board start(){
-       return new Board();
+    public Board start(String type) {
+       if(type.equals("TicTacToe")) {
+           return new TicTacToeBoard();
+       } else {
+           throw new IllegalArgumentException("Invalid type");
+       }
     }
 
-    public void move(Board board, Board.Player player, Move move) {
-
+    public void move(Board board, Player player, Move move) {
+        if(board instanceof TicTacToeBoard){
+            TicTacToeBoard board1 = (TicTacToeBoard) board;
+            board1.setCell(move.getCell(),player.symbol());
+        } else {
+            throw new UnsupportedOperationException("Not supported yet.");
+        }
     }
 
     public GameResult isComplete(Board board) {
@@ -23,9 +40,9 @@ public class GameEngine {
             //Row
             for (int i =0; i< 3;i++) {
                 rowComplete = true;
-                firstCharacter = board1.cell[i][0];
+                firstCharacter = board1.getCell(i,0);
                 for (int j =1; j< 3;j++) {
-                    if (!board1.cell[i][j].equals(firstCharacter)) {
+                    if (!board1.getCell(i,j).equals(firstCharacter)) {
                         rowComplete = false;
                         break;
                     }
@@ -43,9 +60,9 @@ public class GameEngine {
             boolean colComplete = true;
             for (int i =0; i< 3;i++) {
                 colComplete = true;
-                firstCharacter = board1.cell[0][i];
+                firstCharacter = board1.getCell(0,i);
                 for (int j =1; j< 3;j++) {
-                    if (!board1.cell[j][i].equals(firstCharacter)) {
+                    if (!board1.getCell(j,i).equals(firstCharacter)) {
                         colComplete = false;
                         break;
                     }
@@ -60,8 +77,8 @@ public class GameEngine {
             boolean diagComplete = true;
             for (int i =0; i< 3;i++) {
                 diagComplete = true;
-                firstCharacter = board1.cell[0][0];
-                if (!board1.cell[i][i].equals(firstCharacter)) {
+                firstCharacter = board1.getCell(0,0);
+                if (!board1.getCell(i,i).equals(firstCharacter)) {
                     diagComplete = false;
                     break;
                 }
@@ -75,8 +92,8 @@ public class GameEngine {
             boolean revDiagComplete = true;
             for (int i =0; i< 3;i++) {
                 revDiagComplete = true;
-                firstCharacter = board1.cell[0][2];
-                if (!board1.cell[i][2-i].equals(firstCharacter)) {
+                firstCharacter = board1.getCell(0,2);
+                if (!board1.getCell(i,2-i).equals(firstCharacter)) {
                     revDiagComplete = false;
                     break;
                 }
@@ -89,7 +106,7 @@ public class GameEngine {
             int counter = 0;
             for (int i =0; i< 3;i++) {
                 for (int j =0; j< 3;j++) {
-                    if (board1.cell[i][j] != null) {
+                    if (board1.getCell(i,j) != null) {
                         counter++;
                     }
                 }
